@@ -1,36 +1,29 @@
 const itemForm = document.querySelector(".item-form");
-console.log(itemForm);
-
 const itemInput = document.querySelector("#item-input");
-console.log(itemInput);
-
 const itemCount = document.querySelector(".item-count");
-console.log(itemCount);
-
 const shoppingList = document.querySelector(".shopping-list");
-console.log(shoppingLists);
-
-const clearButton = document.querySelector(".clear-button")
-console.log(clearButton);
-
-itemForm.addEventListener ("submit", (event) => {
-    event.preventDefault(); 
-
-    console.log(itemInput.value)
-    if (input.value === "") {
-        return;
-    }
-const li = document.createElement ("li");
-li.textContent = itemInput.value;
-shoppingList.appendChild(li);
-
-
-itemInput.value = "";
-
-updateCount();
-});
+const clearButton = document.querySelector(".clear-button");
 
 function updateCount() {
-   const count = shoppingList.querySelectorAll("li").length;
-   const label = count 
+    const total = shoppingList.querySelectorAll("li").length;
+    const texte = total > 1 ? "articles" : "article";
+    itemCount.textContent = `${total} ${texte}`;
 }
+
+itemForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    console.log(itemInput.value);
+    if (itemInput.value === "") {
+        return;
+    }
+    const li = document.createElement("li");
+    li.textContent = itemInput.value;
+    shoppingList.appendChild(li);
+    itemInput.value = "";
+    updateCount();
+});
+
+clearButton.addEventListener("click", function() {
+    shoppingList.textContent = "";
+    updateCount();
+});
